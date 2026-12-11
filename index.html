@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Official Valentine Notice 💘</title>
+<meta name="claude:search" content="An animated romantic surprise page for a girlfriend who is already your Valentine. It fakes a world scan to find her, offers a 70-year Valentine contract renewal with a Decline button that runs away, asks fun and romantic questions where every answer is sweet, then ends with fireworks, a live counter of time together, a 70-year count-up and a secret love message. Name is set through the link.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fde8ee;--card:#fff;--text:#2a1520;--accent:#c2274f;--muted:#8a6070;--soft:#f3dde4;--ok:#1b9e6b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#25101a;--card:#35192a;--text:#fbe9ef;--accent:#ff5c85;--muted:#c79aab;--soft:#4a2a3b}}
+:root[data-theme="dark"]{--bg:#25101a;--card:#35192a;--text:#fbe9ef;--accent:#ff5c85;--muted:#c79aab;--soft:#4a2a3b}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 20%,var(--card),var(--bg));color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{background:var(--card);border-radius:22px;padding:26px 22px;width:min(92vw,410px);max-height:92vh;overflow:auto;text-align:center;box-shadow:0 10px 50px rgba(194,39,79,.3);position:relative;z-index:3;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+h1{font-size:24px;margin:10px 0}
+p{color:var(--muted);margin:6px 0}
+input[type=text]{width:100%;box-sizing:border-box;padding:12px;margin:5px 0;border-radius:12px;border:1px solid var(--soft);background:var(--bg);color:var(--text);font-size:16px}
+button{font-size:17px;border:0;border-radius:999px;padding:12px 24px;cursor:pointer;font-weight:600;transition:transform .15s}
+button:active{transform:scale(.94)}
+.yes{background:var(--accent);color:#fff;animation:glow 1.6s infinite}
+@keyframes glow{50%{box-shadow:0 0 22px var(--accent)}}
+.no{background:var(--soft);color:var(--text);position:fixed;z-index:5;transition:left .18s,top .18s,transform .18s}
+.opt{display:block;width:100%;margin:8px 0;background:var(--soft);color:var(--text);border-radius:14px}
+.opt:hover{background:var(--accent);color:#fff}
+.emoji{font-size:58px;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{30%{transform:scale(1.18)}60%{transform:scale(1)}}
+.bar{height:10px;background:var(--soft);border-radius:9px;overflow:hidden;margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .5s}
+.log{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted);text-align:left;min-height:100px}
+.tc{display:flex;gap:8px;align-items:flex-start;text-align:left;font-size:13px;color:var(--muted);margin:10px 0}
+.hint{font-style:italic;color:var(--accent);min-height:22px;margin:8px 0}
+.react{color:var(--accent);font-weight:700;min-height:44px;margin:8px 0}
+.row{display:flex;gap:12px;justify-content:center;min-height:56px;align-items:center}
+.fall{position:fixed;top:-40px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+.rise{position:fixed;bottom:-40px;z-index:1;pointer-events:none;animation:rise linear forwards;opacity:.6}
+@keyframes rise{to{transform:translateY(-115vh) translateX(30px)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-8px)}80%{transform:translateX(8px)}}
+.hidden{display:none}
+.big{font-size:20px;font-weight:800;color:var(--accent);margin:8px 0;font-variant-numeric:tabular-nums}
+.years{font-size:54px;font-weight:900;color:var(--accent);line-height:1}
+.stamp{display:inline-block;border:3px solid var(--ok);color:var(--ok);padding:4px 12px;border-radius:8px;font-weight:800;margin:8px 0;animation:stamp .5s .3s both}
+@keyframes stamp{from{transform:scale(3) rotate(-20deg);opacity:0}to{transform:scale(1) rotate(-6deg);opacity:1}}
+.secret{background:var(--bg);border-radius:14px;padding:14px;margin-top:12px;text-align:left;color:var(--text);line-height:1.5;animation:pop .6s}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--soft);margin:0 3px}
+.dots .on{background:var(--accent)}
+canvas{position:fixed;inset:0;z-index:2;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="card hidden" id="setup">
+  <div class="emoji">🛠️</div>
+  <h1>Make her link</h1>
+  <input type="text" id="sh" placeholder="Her name" maxlength="20">
+  <input type="text" id="sm" placeholder="Your name" maxlength="20">
+  <br><button class="yes" id="mk">Make link</button>
+  <p id="lk" style="word-break:break-all;user-select:all"></p>
+</div>
+
+<div class="card hidden" id="boot">
+  <div class="emoji">🌍</div>
+  <h1>Scanning the world…</h1>
+  <div class="bar"><i id="pb"></i></div>
+  <div class="log" id="log"></div>
+</div>
+
+<div class="card hidden" id="ask">
+  <div class="emoji" id="face">📜</div>
+  <h1>🚨 Valentine Renewal 🚨</h1>
+  <p id="intro"></p>
+  <label class="tc"><input type="checkbox" id="tc" checked> <span>I agree to be loved, hugged, fed snacks and annoyed by <b id="him"></b> for the next 70+ years. No refunds.</span></label>
+  <div class="row"><button class="yes" id="yes">Accept 💖</button></div>
+  <div class="hint" id="hint"></div>
+</div>
+<button class="no hidden" id="no">Decline</button>
+
+<div class="card hidden" id="quiz">
+  <div class="dots" id="dots"></div>
+  <div class="emoji" id="qe">💭</div>
+  <h1 id="qt"></h1>
+  <div id="qo"></div>
+  <div class="react" id="qr"></div>
+</div>
+
+<div class="card hidden" id="win">
+  <div class="emoji">💘</div>
+  <h1 id="wt"></h1>
+  <div class="stamp">RENEWED FOR 70+ YEARS</div>
+  <div class="years"><span id="yc">0</span>+</div>
+  <p>years of us, starting now. See you at the finish line in 2096 👵👴</p>
+  <p>Together so far</p>
+  <div class="big" id="clock"></div>
+  <p id="twist"></p>
+  <button class="yes" id="open">Open secret message 💌</button>
+  <div class="secret hidden" id="sec"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const START=new Date('2026-10-11T00:00:00');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const parts=decodeURIComponent(location.hash.slice(1)).split('-');
+const her=cap(parts[0]||''),him=cap(parts.slice(1).join(' ')||'');
+let tries=0,size=17,qi=0;
+const hints=["Haha, nice try! 😂","Decline? In this economy? 🤨","That button has feelings 🥺","ERROR 404: 'No' not found","You can’t escape this contract 😏","Do you REALLY want to lose free hugs?","The Accept button is looking at you 👀","Resistance is cute but useless 💕"];
+const Q=[
+ ["😏","Who said ‘I love you’ first?",["Me 😎","You 🥰"],"Wrong! It was our eyes 👀💘"],
+ ["🥰","What do I love most about you?",["Your smile","Your laugh","Everything 😌"],"All correct answers. Obviously. 💖"],
+ ["🏝️","Where shall we grow old together?",["Beach 🏖️","Mountains 🏔️","Anywhere with you 🏡"],"Booked. I’m carrying the snacks 🎒"],
+ ["🛏️","Who will steal the blanket for the next 70 years?",["Me 🙋","You 😈"],"Correct answer: you. And I’ll never complain 😂"],
+ ["👵","What will we be doing at 75?",["Dancing 💃","Eating chaat 😋","Arguing about food 🍕"],"All of it, at the same time. Deal? 🤝"],
+ ["💋","How many kisses do I owe you?",["1","100","Unlimited ♾️"],"Unlimited. Terms apply forever 💞"]
+];
+
+function rain(list,n,d,cls){for(let i=0;i<n;i++){const h=document.createElement('div');h.className=cls||'fall';h.textContent=list[i%list.length];h.style.left=Math.random()*100+'vw';h.style.fontSize=(16+Math.random()*26)+'px';h.style.animationDuration=(d+Math.random()*3)+'s';h.style.animationDelay=(Math.random()*1.5)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),(d+6)*1000)}}
+function show(id){['setup','boot','ask','quiz','win'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden')}
+function place(r){const b=$('no'),y=$('yes').getBoundingClientRect();if(!r){b.style.left=(y.right+12)+'px';b.style.top=y.top+'px';return}b.style.left=(Math.random()*(innerWidth-b.offsetWidth-20)+10)+'px';b.style.top=(Math.random()*(innerHeight-b.offsetHeight-20)+10)+'px'}
+
+/* fireworks */
+const cv=$('fx'),cx=cv.getContext('2d');let P=[],fw=false;
+function size_(){cv.width=innerWidth;cv.height=innerHeight}size_();addEventListener('resize',size_);
+function boom(x,y){const c=['#ff5c85','#ffd166','#fff','#ff8fab','#c77dff'][Math.floor(Math.random()*5)];for(let i=0;i<60;i++){const a=Math.PI*2*i/60,s=2+Math.random()*4;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:70,c})}}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.l--;cx.globalAlpha=p.l/70;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,2.5,0,7);cx.fill()});if(fw&&Math.random()<.06)boom(Math.random()*cv.width,Math.random()*cv.height*.6);requestAnimationFrame(loop)}loop();
+
+function boot(){
+  show('boot');
+  const st=["Scanning 8,000,000,000 humans…","Filtering: kindest heart… ✔","Filtering: prettiest smile… ✔","Filtering: best hugs… ✔","Match found: 1 person ("+her+")","Preparing a 70-year contract…"];
+  let i=0;
+  const t=setInterval(()=>{if(i<st.length){$('log').innerHTML+=st[i]+'<br>';$('pb').style.width=((i+1)/st.length*100)+'%';i++}else{clearInterval(t);ask()}},750);
+}
+function ask(){
+  show('ask');
+  $('intro').textContent=her+', you have been selected as my Valentine for the next 70+ years. Your 2-month contract is up for a very long renewal.';
+  $('him').textContent=him||'me';
+  $('no').classList.remove('hidden');place(false);
+  rain(['💖','💕'],14,5,'rise');
+}
+function question(){
+  $('no').classList.add('hidden');show('quiz');
+  if(qi>=Q.length){return win()}
+  const q=Q[qi];
+  $('dots').innerHTML=Q.map((_,i)=>'<span class="'+(i<=qi?'on':'')+'"></span>').join('');
+  $('qe').textContent=q[0];$('qt').textContent=q[1];$('qr').textContent='';
+  $('qo').innerHTML='';
+  q[2].forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{
+    $('qo').innerHTML='';$('qr').textContent=q[3];
+    rain(['💖','💗','💕'],18,3);fw=false;boom(innerWidth/2,innerHeight/3);
+    qi++;setTimeout(question,2100)};$('qo').appendChild(b)});
+}
+function win(){
+  show('win');$('wt').textContent='Obviously, '+her+' 😌';
+  $('twist').textContent='Plot twist: you were already my Valentine. I just love asking you.';
+  const tick=()=>{let s=Math.floor((Date.now()-START)/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);$('clock').textContent=d+'d '+h+'h '+m+'m '+(s%60)+'s'};
+  tick();setInterval(tick,1000);
+  let n=0;const c=setInterval(()=>{n++;$('yc').textContent=n;if(n>=70)clearInterval(c)},35);
+  fw=true;rain(['💖','💗','💕','❤️','✨','🎉','🌹'],100,3);
+}
+function dodge(e){
+  e.preventDefault();tries++;
+  $('hint').textContent=hints[tries%hints.length];
+  $('face').textContent=['😏','🥺','😭','🤨','💀','🫠'][tries%6];
+  size=Math.min(size+4,44);$('yes').style.fontSize=size+'px';
+  $('no').style.transform='scale('+Math.max(1-tries*0.08,0.45)+')';
+  $('ask').classList.remove('shake');void $('ask').offsetWidth;$('ask').classList.add('shake');
+  if(tries%4===0)rain(['💔','😭','🥺'],12,3);
+  if(tries>=7){$('no').textContent='Accept 💖';$('no').className='no yes';$('no').onclick=accepted}
+  place(true);
+}
+function accepted(){rain(['💖','🎉','✨'],40,3);boom(innerWidth/2,innerHeight/2);question()}
+$('tc').onchange=()=>{$('tc').checked=true;$('hint').textContent='Nice try, the checkbox is locked 🔒'};
+$('yes').onclick=accepted;
+['mouseenter','touchstart'].forEach(ev=>$('no').addEventListener(ev,dodge));
+$('no').addEventListener('click',e=>{if(tries<7)dodge(e)});
+$('open').onclick=()=>{
+  const s=$('sec');s.classList.remove('hidden');
+  s.innerHTML='Hey '+her+' ❤️<br><br>These 2 months with you have been my favourite chapter. You make ordinary days feel special, and I want 70 more years of this with you.<br><br><b>Yours, '+(him||'Me')+'</b>';
+  rain(['💖','🌹','✨'],50,3);$('open').classList.add('hidden');
+};
+$('mk').onclick=()=>{
+  const a=$('sh').value.trim().replace(/[^A-Za-z0-9]/g,''),b=$('sm').value.trim().replace(/[^A-Za-z0-9]/g,'');
+  $('lk').textContent=location.href.split('#')[0]+'#'+a+'-'+b;
+};
+rain(['💖','💗'],10,6,'rise');
+if(her)boot();else show('setup');
+</script>
+</body>
+</html>
